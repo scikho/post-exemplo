@@ -1,26 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1 class="mt-4">
-        {% block title %} Bem-vindo ao serviço de postagens! {% endblock %}
-    </h1>
+<h1>{% block title %} Bem-vindo ao serviço de postagens! {% endblock %}</h1>
 
-    <hr>
+{% for post in posts %}
+<a href="{{ url_for('post', post_id=post['id']) }}">
+    <h2>{{ post['title'] }}</h2>
+</a>
+<span class="badge badge-primary">{{ post['created'] }}</span>
+<a href="{{ url_for('edit', id=post['id']) }}">
+    <span class=" badge badge-warning ">Editar</span>
+</a>
+<hr>
+{% endfor %}
 
-    {% for post in posts %}
-        <div class="post-item mb-4">
-            <a href="#" class="text-dark">
-                <!-- Usando .title em vez de ['title'] -->
-                <h2>{{ post.title }}</h2>
-            </a>
-
-            <!-- Usando .created e formatando a data -->
-            <span class="badge badge-primary">
-                {{ post.created.strftime('%d/%m/%Y %H:%M') }}
-            </span>
-
-            <p class="mt-2">{{ post.content }}</p>
-            <hr>
-        </div>
-    {% endfor %}
 {% endblock %}
